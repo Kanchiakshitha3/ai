@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educator Administrative Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            padding: 40px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 5px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .card p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+            transform: translateY(-2px);
+        }
+        
+        .auth-section {
+            background: #ecf0f1;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .api-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .endpoint {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .endpoint h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .endpoint code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Educator Administrative Assistant</h1>
+            <p>AI-Powered Administrative Task Automation</p>
+        </div>
+        
+        <div class="main-content">
+            <!-- Authentication Section -->
+            <div class="auth-section">
+                <h2>🔐 Authentication</h2>
+                <div id="auth-status"></div>
+                
+                <div id="login-form">
+                    <h3>Login</h3>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" placeholder="educator@university.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" placeholder="Enter password">
+                    </div>
+                    <button class="btn" onclick="login()">Login</button>
+                    <button class="btn" onclick="showRegisterForm()" style="background: #27ae60; margin-left: 10px;">Register</button>
+                </div>
+                
+                <div id="register-form" style="display: none;">
+                    <h3>Register New Educator</h3>
+                    <div class="form-group">
+                        <label for="reg-email">Email:</label>
+                        <input type="email" id="reg-email" placeholder="educator@university.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-name">Name:</label>
+                        <input type="text" id="reg-name" placeholder="Dr. Jane Smith">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-department">Department:</label>
+                        <input type="text" id="reg-department" placeholder="Computer Science">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-position">Position:</label>
+                        <input type="text" id="reg-position" placeholder="Assistant Professor">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password:</label>
+                        <input type="password" id="reg-password" placeholder="Enter password">
+                    </div>
+                    <button class="btn" onclick="register()">Register</button>
+                    <button class="btn" onclick="showLoginForm()" style="background: #95a5a6; margin-left: 10px;">Back to Login</button>
+                </div>
+                
+                <div id="user-info" style="display: none;">
+                    <h3>Welcome, <span id="user-name"></span>!</h3>
+                    <p>Department: <span id="user-department"></span></p>
+                    <p>Position: <span id="user-position"></span></p>
+                    <button class="btn" onclick="logout()" style="background: #e74c3c;">Logout</button>
+                </div>
+            </div>
+            
+            <!-- Dashboard Features -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>📅 Meeting Scheduling</h3>
+                    <p>Intelligent meeting scheduling with conflict detection and automatic calendar integration.</p>
+                    <button class="btn" onclick="openAPI('scheduling')">Manage Meetings</button>
+                </div>
+                
+                <div class="card">
+                    <h3>📊 Record Keeping</h3>
+                    <p>Track attendance, grades, and administrative records with automated validation.</p>
+                    <button class="btn" onclick="openAPI('records')">View Records</button>
+                </div>
+                
+                <div class="card">
+                    <h3>📋 Compliance Reports</h3>
+                    <p>Generate comprehensive reports for administrative compliance and regulatory requirements.</p>
+                    <button class="btn" onclick="openAPI('compliance')">Generate Reports</button>
+                </div>
+                
+                <div class="card">
+                    <h3>🔄 Automated Workflows</h3>
+                    <p>Multi-step automated workflows for complex administrative tasks and processes.</p>
+                    <button class="btn" onclick="openAPI('workflows')">Run Workflows</button>
+                </div>
+            </div>
+            
+            <!-- API Documentation Section -->
+            <div class="api-section">
+                <h2>📚 API Documentation</h2>
+                <p>Explore the full API documentation with interactive testing capabilities.</p>
+                
+                <div class="endpoint">
+                    <h4>🔗 Interactive API Documentation</h4>
+                    <p>Full API documentation with testing interface</p>
+                    <button class="btn" onclick="window.open('/docs', '_blank')">Open API Docs</button>
+                </div>
+                
+                <div class="endpoint">
+                    <h4>❤️ Health Check</h4>
+                    <p>Check application status and version information</p>
+                    <button class="btn" onclick="checkHealth()">Check Health</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let authToken = localStorage.getItem('authToken');
+        let currentUser = null;
+        
+        // Check if user is already logged in
+        if (authToken) {
+            fetchUserInfo();
+        }
+        
+        async function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `username=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    authToken = data.access_token;
+                    localStorage.setItem('authToken', authToken);
+                    showStatus('Login successful!', 'success');
+                    await fetchUserInfo();
+                } else {
+                    showStatus('Login failed: ' + data.detail, 'error');
+                }
+            } catch (error) {
+                showStatus('Login error: ' + error.message, 'error');
+            }
+        }
+        
+        async function register() {
+            const email = document.getElementById('reg-email').value;
+            const name = document.getElementById('reg-name').value;
+            const department = document.getElementById('reg-department').value;
+            const position = document.getElementById('reg-position').value;
+            const password = document.getElementById('reg-password').value;
+            
+            try {
+                const response = await fetch('/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email, name, department, position, password
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showStatus('Registration successful! Please login.', 'success');
+                    showLoginForm();
+                    // Clear form
+                    document.getElementById('reg-email').value = '';
+                    document.getElementById('reg-name').value = '';
+                    document.getElementById('reg-department').value = '';
+                    document.getElementById('reg-position').value = '';
+                    document.getElementById('reg-password').value = '';
+                } else {
+                    showStatus('Registration failed: ' + data.detail, 'error');
+                }
+            } catch (error) {
+                showStatus('Registration error: ' + error.message, 'error');
+            }
+        }
+        
+        async function fetchUserInfo() {
+            if (!authToken) return;
+            
+            try {
+                const response = await fetch('/auth/me', {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+                
+                if (response.ok) {
+                    currentUser = await response.json();
+                    document.getElementById('user-name').textContent = currentUser.name;
+                    document.getElementById('user-department').textContent = currentUser.department;
+                    document.getElementById('user-position').textContent = currentUser.position;
+                    
+                    document.getElementById('login-form').style.display = 'none';
+                    document.getElementById('register-form').style.display = 'none';
+                    document.getElementById('user-info').style.display = 'block';
+                } else {
+                    logout();
+                }
+            } catch (error) {
+                console.error('Error fetching user info:', error);
+                logout();
+            }
+        }
+        
+        function logout() {
+            authToken = null;
+            currentUser = null;
+            localStorage.removeItem('authToken');
+            
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('register-form').style.display = 'none';
+            document.getElementById('user-info').style.display = 'none';
+            document.getElementById('auth-status').innerHTML = '';
+        }
+        
+        function showRegisterForm() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+        }
+        
+        function showLoginForm() {
+            document.getElementById('register-form').style.display = 'none';
+            document.getElementById('login-form').style.display = 'block';
+        }
+        
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('auth-status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+            setTimeout(() => {
+                statusDiv.innerHTML = '';
+            }, 5000);
+        }
+        
+        async function checkHealth() {
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+                showStatus(`Health Check: ${data.status} - Version ${data.version}`, 'success');
+            } catch (error) {
+                showStatus('Health check failed: ' + error.message, 'error');
+            }
+        }
+        
+        function openAPI(section) {
+            window.open(`/docs#/default/${section}`, '_blank');
+        }
+    </script>
+</body>
+</html>
